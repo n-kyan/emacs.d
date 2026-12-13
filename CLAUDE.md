@@ -12,6 +12,11 @@ Owner: macOS (Apple Silicon), Emacs 31.1 (NS build). Keyboard layout: Graphite (
 - `setup-checklist.org` — the setup plan we're working through.
 
 ## Rules
+- NEVER bind a key to a different function than it has now (built-in or package), and
+  never assume the owner won't use something. Replacing a command with a drop-in
+  superset (same job, more features, e.g. consult-buffer for switch-to-buffer) is OK
+  but must be flagged. Default to free keys: C-c + a letter is reserved for users. Check existing
+  C-c bindings in init.el and lisp/ before choosing.
 - NEVER run git commands that change anything (commit, push, pull, etc.) and never touch
   GitHub. Only edit files locally; the owner commits and pushes himself via Magit.
   If something needs doing on GitHub, tell him.
@@ -19,8 +24,9 @@ Owner: macOS (Apple Silicon), Emacs 31.1 (NS build). Keyboard layout: Graphite (
   clone installs everything on first launch.
 - Comment every setting with a plain-English line saying what it does and why.
 - Test before claiming something works:
-  `emacs --batch -l ~/.emacs.d/init.el --eval '(message "OK")'`
+  `emacs --batch -l ~/.emacs.d/early-init.el --eval '(package-activate-all)' -l ~/.emacs.d/init.el --eval '(message "OK")'`
   starts a separate, windowless Emacs that never touches the open one.
+  (Batch mode doesn't load installed packages by itself, hence `package-activate-all`.)
 - The owner may have files open with unsaved edits. Don't rewrite a file the owner
   is editing; ask them to save first.
 - System tools Emacs needs (basedpyright, ruff, gls, claude, …) go in `Brewfile`

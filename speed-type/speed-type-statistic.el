@@ -280,4 +280,103 @@
   . "/Users/n.kyan/.emacs.d/speed-type/English.txt")
  (speed-type--best-correct-streak . 45)
  (speed-type--worst-error-streak . 3))
+((speed-type--create-time 51 6 22 8 11 2026 0 nil -25200)
+ (speed-type--title . "The Picture of Dorian Gray")
+ (speed-type--author . "Oscar Wilde") (speed-type--lang)
+ (speed-type--n-words) (speed-type--entries . 359)
+ (speed-type--errors . 15) (speed-type--non-consecutive-errors . 13)
+ (speed-type--corrections . 1)
+ (speed-type--elapsed-time . 278.3039770126343)
+ (speed-type--time-register 1794200528.329263 1794200743.663837
+			    1794200748.647727 1794200811.61713)
+ (speed-type--gross-wpm . 15) (speed-type--gross-cpm . 77)
+ (speed-type--gross-apm . 77) (speed-type--apc . 1.0)
+ (speed-type--net-wpm . 12) (speed-type--net-cpm . 74)
+ (speed-type--accuracy . 95.54) (speed-type--continue-at-point)
+ (speed-type--file-name . "/Users/n.kyan/.emacs.d/speed-type/174.txt")
+ (speed-type--best-correct-streak . 94)
+ (speed-type--worst-error-streak . 2))
+((speed-type--create-time 49 20 22 8 11 2026 0 nil -25200)
+ (speed-type--title . "The Iliad") (speed-type--author . "Homer")
+ (speed-type--lang) (speed-type--n-words) (speed-type--entries . 406)
+ (speed-type--errors . 11) (speed-type--non-consecutive-errors . 10)
+ (speed-type--corrections . 7)
+ (speed-type--elapsed-time . 356.6296269893646)
+ (speed-type--time-register 1794201282.043101 1794201408.815911
+			    1794201410.532952 1794201489.756096
+			    1794201491.531571 1794201556.501844
+			    1794201557.501638 1794201565.855629
+			    1794201571.859059 1794201601.841689
+			    1794201602.09775 1794201649.424529)
+ (speed-type--gross-wpm . 14) (speed-type--gross-cpm . 68)
+ (speed-type--gross-apm . 72) (speed-type--apc . 1.0591133004926108)
+ (speed-type--net-wpm . 13) (speed-type--net-cpm . 67)
+ (speed-type--accuracy . 95.57000000000001)
+ (speed-type--continue-at-point)
+ (speed-type--file-name . "/Users/n.kyan/.emacs.d/speed-type/6130.txt")
+ (speed-type--best-correct-streak . 73)
+ (speed-type--worst-error-streak . 2))
+((speed-type--create-time 33 6 18 9 11 2026 1 nil -25200)
+ (speed-type--title . "Second Variety")
+ (speed-type--author . "Philip K. Dick") (speed-type--lang)
+ (speed-type--n-words) (speed-type--entries . 519)
+ (speed-type--errors . 37) (speed-type--non-consecutive-errors . 33)
+ (speed-type--corrections . 37)
+ (speed-type--elapsed-time . 686.6810600757599)
+ (speed-type--time-register 1794271816.079077 1794271830.086326
+			    1794271830.616825 1794271858.675405
+			    1794271858.97117 1794271885.193869
+			    1794271887.873109 1794271895.421374
+			    1794271898.927855 1794271907.527614
+			    1794271914.107914 1794271946.995647
+			    1794271948.308268 1794271971.218106
+			    1794272108.179893 1794272120.588359
+			    1794272129.123402 1794272136.322178
+			    1794272139.003305 1794272145.267581
+			    1794272145.783758 1794272169.322488
+			    1794272175.737109 1794272191.547151
+			    1794272196.994008 1794272253.969718
+			    1794272255.403162 1794272265.91608
+			    1794272279.132966 1794272306.832753
+			    1794272307.454315 1794272323.872342
+			    1794272328.53044 1794272337.326439
+			    1794272340.137444 1794272350.90876
+			    1794272357.402259 1794272363.805376
+			    1794272414.480595 1794272436.889538
+			    1794272442.768426 1794272447.894739
+			    1794272448.441835 1794272461.304702
+			    1794272464.577116 1794272497.963762
+			    1794272498.134193 1794272512.817076
+			    1794272516.494812 1794272527.628555
+			    1794272528.133127 1794272552.089406
+			    1794272552.405028 1794272561.737665
+			    1794272564.777106 1794272680.123275
+			    1794272680.835916 1794272711.104736
+			    1794272711.583341 1794272752.493281
+			    1794272756.17876 1794272765.051335
+			    1794272778.406501 1794272793.768459)
+ (speed-type--gross-wpm . 9) (speed-type--gross-cpm . 45)
+ (speed-type--gross-apm . 56) (speed-type--apc . 1.2427745664739884)
+ (speed-type--net-wpm . 9) (speed-type--net-cpm . 45)
+ (speed-type--accuracy . 85.74) (speed-type--continue-at-point)
+ (speed-type--file-name
+  . "/Users/n.kyan/.emacs.d/speed-type/32032.txt")
+ (speed-type--best-correct-streak . 51)
+ (speed-type--worst-error-streak . 3))
+((speed-type--create-time 54 7 14 29 11 2026 0 nil -25200)
+ (speed-type--title . "Top 500 English words")
+ (speed-type--author . "Uni Leipzig") (speed-type--lang . English)
+ (speed-type--n-words . 500) (speed-type--entries . 369)
+ (speed-type--errors . 24) (speed-type--non-consecutive-errors . 20)
+ (speed-type--corrections . 23)
+ (speed-type--elapsed-time . 156.36524200439453)
+ (speed-type--time-register 1795986318.087511 1795986474.452753)
+ (speed-type--gross-wpm . 28) (speed-type--gross-cpm . 142)
+ (speed-type--gross-apm . 164) (speed-type--apc . 1.1598915989159893)
+ (speed-type--net-wpm . 28) (speed-type--net-cpm . 142)
+ (speed-type--accuracy . 87.26) (speed-type--continue-at-point)
+ (speed-type--file-name
+  . "/Users/n.kyan/.emacs.d/speed-type/English.txt")
+ (speed-type--best-correct-streak . 60)
+ (speed-type--worst-error-streak . 2))
 )

@@ -22,76 +22,70 @@
 - [X] DECIDE: in-buffer — completion-preview ghost text only (no popups)
 - [X] DECIDE: popups — n/a, no popups
 
-* TODO 3. Terminal [/]
-- [ ] Try the known eat speed fixes, measure the lag
-- [ ] DECIDE: eat vs. vterm vs. Ghostel (newest, fastest, but young)
-- [ ] DECIDE: eshell / =M-x shell= for everyday commands, or one terminal for everything
+* DONE 3. Terminal [/]
+- [X] Try the known eat speed fixes — skipped, switched to Ghostel
+- [X] DECIDE: terminal — Ghostel
+- [X] DECIDE: everyday shell — Ghostel only
 
-* TODO 4. Claude Code + AI [/]
-- [ ] DECIDE: main Claude interface — claude-code.el (current) vs. claude-code-ide.el (deepest Emacs integration) vs. agent-shell (no terminal, no lag)
-- [ ] Set up gptel as the base for building your own AI tools
-- [ ] DECIDE: connect Emacs tools to Claude via MCP (mcp.el)
-- [ ] DECIDE: AI inline code suggestions (minuet / copilot) or not
-- [ ] Update help-agent.el to fit whatever we choose
+* DONE 4. Claude Code + AI [/]
+- [X] DECIDE: main Claude interface — agent-shell (removed claude-code.el + eat)
+- [ ] LATER: configure gptel for your own AI tools (installed; needs paid API, low priority)
+- [ ] LATER: connect Emacs tools to Claude via MCP (mcp.el)
+- [ ] LATER: AI inline code suggestions (minuet / copilot)
+- [ ] LATER: update help-agent.el if needed
 
-* TODO 5. Python (uv-based) [/]
-- [ ] Fix Eglot so it starts in all Python modes, incl. tree-sitter
-- [ ] DECIDE: how Emacs finds each project's uv =.venv= — envrc/direnv vs. buffer-env vs. small custom code
-- [ ] DECIDE: type checker — basedpyright (current) vs. ty (fast, still beta)
-- [ ] DECIDE: add ruff's live warnings alongside the type checker (via rassumfrassum)
-- [ ] DECIDE: REPL/notebook flow — run-python vs. code-cells vs. emacs-jupyter (+ your marimo view)
-- [ ] Set up debugging with dape + debugpy
+* DONE 5. Python (uv-based) [/]
+- [X] Fix Eglot so it starts in all Python modes, incl. tree-sitter
+- [X] DECIDE: how Emacs finds each project's uv =.venv= — custom hook, no system-Python fallback (lisp/python-venv.el)
+- [X] DECIDE: type checker — ty
+- [X] DECIDE: ruff live warnings — skipped
+- [X] Drop marimo-view; replaced by C-c m e / C-c m r (opens marimo's browser editor)
+- [X] DECIDE: REPL/notebook flow — run-python + marimo in browser
+- [X] Debugging with dape + debugpy (new projects get debugpy via M-x my/new-py-project)
 
-* TODO 6. C++ [/]
-- [ ] Eglot + clangd, with =compile_commands.json= from CMake
-- [ ] DECIDE: tree-sitter grammars — auto-install (treesit-auto) vs. manual
-- [ ] Build/compile commands via project.el
-- [ ] Debugging with dape + lldb-dap
-- [ ] Fix macOS header issues (Apple clang vs. Homebrew llvm), if any
+* DONE 6. C++ [/]
+- [X] Eglot + Apple's clangd (compile_commands.json from CMake)
+- [X] DECIDE: tree-sitter grammars — Emacs 31 built-in, auto-install 'always
+- [X] Build: C-x p c (project-compile), e.g. cmake --build build
+- [X] Debugging with dape + Apple's lldb-dap
+- [X] Header issues — n/a, using Apple's toolchain
 
-* TODO 7. Julia [/]
-- [ ] Eglot + LanguageServer.jl (eglot-jl)
-- [ ] DECIDE: REPL — julia-repl (simple) vs. julia-snail (deeper)
+* DONE 7. Julia [/]
+- [X] Eglot + LanguageServer.jl (eglot-jl)
+- [X] DECIDE: REPL — julia-snail (in Ghostel, --project)
 
-* TODO 8. Git [/]
-- [ ] Learn the core Magit loop: status, stage, commit, push
+* DONE 8. Git [1/1]
+- [X] Magit — already using it, skipped
 
 * TODO 9. Life organization (Org) [/]
-- [ ] DECIDE: Org file layout (inbox + tasks minimal vs. per-area files)
-- [ ] DECIDE: TODO keywords (e.g. TODO NEXT WAIT | DONE CANCELLED)
-- [ ] Capture templates (2-second idea capture)
-- [ ] Agenda as your daily dashboard
-- [ ] DECIDE: agenda add-ons — org-super-agenda / org-ql or plain
-- [ ] DECIDE: notes — Denote vs. org-roam vs. org-node vs. plain Org
-- [ ] DECIDE: calendar — keep external + one-way import vs. two-way sync (fragile)
+- [X] DECIDE: layout — minimal: ~/org/captures.org + focus.org; project captures go to notes.org
+- [X] DECIDE: TODO keywords — none for now (no task lists; add only if earned)
+- [X] Capture: C-c c (project-aware, zero decisions; C-u = personal)
+- [X] Home screen: C-c d, opens at startup (focuses, captures with age, deadlines)
+- [X] DECIDE: agenda add-ons — none (plain Org agenda)
+- [X] DECIDE: notes — skip Denote for now; one notes.org per project
+- [X] DECIDE: calendar — dated captures + one-way Outlook import (calendar.org, every 30 min, Outlook events highlighted)
+- [ ] LATER: dashboard extras — quote bank (via captures), ASCII banner, theme
+- [ ] LATER: Jev (TypeSafe) custodian that suggests where captures go
+- [ ] LATER: phone — own server + Tailscale, free iOS app only (research needed)
 
-* TODO 10. Files on your Mac [/]
-- [ ] DECIDE: folder scheme — PARA vs. Johnny.Decimal vs. Denote naming vs. custom
-- [ ] DECIDE: iCloud Drive for Org/notes or not (iCloud can evict files)
-- [ ] DECIDE: Dired — plain + extras vs. dirvish
-- [ ] Learn wdired (bulk rename by editing the listing)
+* DONE 10. Files on your Mac [/]
+- [X] DECIDE: folder scheme — PARA-lite: ~/code, ~/org, Documents, ~/archive (done 2026-11-06)
+- [X] Downloads = 7-day desk (~/.local/bin/desk-sweep + launchd)
+- [X] DECIDE: iCloud for Org — no; own server later
+- [X] DECIDE: Dired — plain + built-in tweaks
+- [X] wdired — on the cheatsheet (C-x C-q)
 
-* TODO 11. Prose [/]
-- [ ] DECIDE: where olivetti turns on (Org? Markdown? not commit messages)
-- [ ] DECIDE: olivetti vs. writeroom; add spacious-padding?
-- [ ] Spell check with jinx
-- [ ] DECIDE: grammar checker — Harper vs. LanguageTool vs. none
-- [ ] Export setup (Pandoc for .docx, LaTeX for PDF)
+* DONE 11. Prose [/]
+- [X] Olivetti on Org, Markdown, plain text; not commit messages
+- [X] DECIDE: olivetti only
+- [X] Spell check with jinx (M-$)
+- [X] DECIDE: grammar checker — none
+- [ ] LATER: export setup (Pandoc for .docx, LaTeX for PDF)
 
-* TODO 12. Keys & feel [/]
-- [ ] DECIDE: Command/Option key mapping (currently right Cmd = Meta)
-- [ ] Turn on which-key (built in) to show available keys
+* DONE 12. Keys & feel
+- [X] Key mapping — handled by you
+- [X] which-key — skipped (not wanted)
 
-* TODO 13. Keyboard [/]
-- [ ] DECIDE: Ctrl placement — Caps Lock = Ctrl (tap = Esc?) vs. home row mods
-- [ ] DECIDE: where remapping lives — NuPhy.io vs. Karabiner-Elements vs. Kanata
-- [ ] DECIDE: letter layout — QWERTY vs. Colemak-DH vs. Graphite/Gallium/Canary
-- [ ] DECIDE: symbols — base layer as-is vs. a symbol layer (parens, _, =, {} near home)
-- [ ] DECIDE: numbers — number row vs. a numpad layer under the right hand
-- [ ] Set up a practice routine (keybr -> Monkeytype) and an accuracy target
-
-* TODO 13. Keyboard [/]
-- [X] DECIDE: letter layout — Graphite (angle mod)
-- [ ] DECIDE: where Ctrl lives (Caps Lock, home row mods, thumb)
-- [ ] DECIDE: numbers and symbols (number row vs. layer)
-- [ ] Check Emacs keys that feel bad on Graphite; rebind only those
+* DONE 13. Keyboard
+- [X] Graphite (angle mod); remapping, layers, practice — handled by you

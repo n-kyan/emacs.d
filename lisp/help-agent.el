@@ -69,7 +69,27 @@ Messages starting with 'Emacs checked your answer' or '(Facts from the user's Em
                           "--system-prompt" my/help-agent-prompt)
            :connection-type 'pipe   ; a pipe, like `cat |` in the terminal test
            :noquery t               ; don't ask about this process when quitting Emacs
-           :filter #'my/help-agent--filter))))
+           :filter #'my/help-agent--filter
+           :sentinel #'my/help-agent--sentinel))))
+
+(defconst my/help-agent-log "*help-agent log*"
+  "Raw output from the agent, for figuring out what went wrong.")
+
+(defun my/help-agent--fail (why)
+  "Give up on the pending question, saying WHY."
+  (when my/help-agent-pending
+    (setq my/help-agent-pending nil
+          my/help-agent-retries 0)
+    (message "Helper failed: %s  (details: M-x switch-to-buffer %s)"
+             why my/help-agent-log)))
+
+(defun my/help-agent--sentinel (_proc event)
+  "If the agent dies while answering, free up C-c h instead of hanging forever."
+  (with-current-buffer (get-buffer-create my/help-agent-log)
+    (goto-char (point-max))
+    (insert (format "\n[process %s]\n" (string-trim event))))
+  (my/help-agent--fail (format "the agent stopped (%s). Ask again to restart it"
+                               (string-trim event))))
 
 (defun my/help-agent--send (text)
   "Send TEXT to the agent as one user message."
@@ -84,6 +104,9 @@ Messages starting with 'Emacs checked your answer' or '(Facts from the user's Em
 (defun my/help-agent--filter (_proc output)
   "Collect OUTPUT; when a full `result' line arrives, handle the answer."
   ;; Output can arrive in pieces, so glue it onto what we had.
+  (with-current-buffer (get-buffer-create my/help-agent-log)
+    (goto-char (point-max))
+    (insert output))
   (setq my/help-agent-partial (concat my/help-agent-partial output))
   (let ((lines (split-string my/help-agent-partial "\n")))
     ;; The last piece may be an unfinished line: keep it for next time.
@@ -91,7 +114,13 @@ Messages starting with 'Emacs checked your answer' or '(Facts from the user's Em
     (dolist (line (butlast lines))
       (let ((event (ignore-errors (json-parse-string line :object-type 'alist))))
         (when (equal (alist-get 'type event) "result")
-          (my/help-agent--handle-answer (alist-get 'result event)))))))
+          (let ((result (alist-get 'result event)))
+            ;; An error (bad model name, not logged in, usage limit...) also
+            ;; arrives as a "result": show it instead of treating it as an answer.
+            (if (or (eq (alist-get 'is_error event) t) (not (stringp result)))
+                (my/help-agent--fail (if (stringp result) result
+                                       (format "%s" (alist-get 'subtype event))))
+              (my/help-agent--handle-answer result))))))))
 
 ;; ---------- NEW: check before showing; ask for fixes ----------
 (defun my/help-agent--handle-answer (answer)
@@ -168,7 +197,8 @@ Messages starting with 'Emacs checked your answer' or '(Facts from the user's Em
       (setq header-line-format
             (format " %d/%d   Q: %s%s"
                     (1+ my/help-agent-index) total
-                    (string-replace "%" "%%" question)))
+                    (string-replace "%" "%%" question)
+                    (if (nth 3 entry) "   (corrected)" "")))
       (goto-char (point-min)))
     (display-buffer "*Emacs Helper*")))
 
@@ -317,12 +347,28 @@ On a `Command:' line, compare it with the `Name:' on the next line."
        question))
     (setq my/help-agent-notes nil)
     (my/help-agent--restart-timer)
-    (message "Asking helper...")))
+    ;; Never wait forever: give up after 2 minutes and restart the agent.
+    (let ((asked my/help-agent-pending))
+      (run-at-time 120 nil
+                   (lambda ()
+                     (when (eq my/help-agent-pending asked)
+                       (my/help-agent--fail "no answer after 2 minutes")
+                       (my/help-agent-reset)))))
+    (message "Asking helper (%s)..." my/help-agent-model)))
+
+(defun my/help-agent-set-model (model)
+  "Switch the helper to MODEL and restart it so the change takes effect."
+  (interactive (list (completing-read "Helper model: " '("haiku" "sonnet" "opus")
+                                      nil nil nil nil my/help-agent-model)))
+  (setq my/help-agent-model model)
+  (my/help-agent-reset)
+  (message "Helper now uses %s" model))
 
 ;; ---------- Clear memory ----------
 (defun my/help-agent-reset ()
   "Clear the agent's memory by restarting it. Your answer history is kept."
   (interactive)
+  (setq my/help-agent-pending nil)       ; clear first, so the sentinel stays quiet
   (when (process-live-p my/help-agent-process)
     (delete-process my/help-agent-process))
   (setq my/help-agent-pending nil        ; a stopped agent won't answer it

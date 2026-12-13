@@ -1,0 +1,256 @@
+#+title: Emacs Cheatsheet
+#+startup: overview
+# TAB on a heading opens it. Keys come from your config (init.el + lisp/).
+# C-h k <key> tells you what any key does; C-h m lists the keys of the current mode.
+# Swapped keys: C-x is pressed as Ctrl+SPC, and C-c is pressed as Ctrl+. (period).
+# Everything below (and every manual) is written as C-x / C-c; press the swapped key.
+
+* Your own commands
+| Key / command         | Does                                                                              |
+|-----------------------+-----------------------------------------------------------------------------------|
+| C-c c                 | Capture to captures.org (C-c C-c save, C-c C-k cancel)                            |
+| C-c o                 | Views menu: h home (MITs + today), t tasks to do, l master list (+ QUEUED),       |
+|                       | c captures.org (opens on the first item, ready for speed keys),                   |
+|                       | a week calendar, s search, r routines, g one-page manual of my system             |
+| (anything timed)      | Notification 10 min before and at the start (appointments)                        |
+| C-c r                 | Run a file: RET = main file, or type to pick another                              |
+| C-c t                 | New Ghostel terminal                                                              |
+| C-c a                 | Claude chat (agent-shell)                                                         |
+| C-c h                 | Ask the Emacs help agent                                                          |
+| C-c k                 | Show/hide the Graphite layout popup                                               |
+| C-c m e / C-c m r     | marimo notebook: edit / read-only app (in the browser)                            |
+| M-x my/marimo-stop    | Stop this notebook's marimo server                                                |
+| M-x my/new-py-project | New uv Python project (+ cpp / jl versions)                                       |
+| M-x my/spellcheck     | Spell check this buffer/region once (fix or save each word)                       |
+| C-c s                 | Search the web in eww (your omnisearch); Cmd-[ / Cmd-] back/forward; q closes it  |
+| &                     | (in eww) open the page in a new Helium window; closing it returns to Emacs        |
+
+* Tabs and windows
+| Key           | Does                                  |
+|---------------+---------------------------------------|
+| C-x t t       | New tab                               |
+| C-x t c       | Close this tab                        |
+| Cmd-1 … Cmd-9 | Jump to tab N (left Cmd)              |
+| C-x t o / O   | Next / previous tab (then just o / O) |
+| C-x t r       | Rename tab                            |
+| C-x 2 / C-x 3 | Split below / right                   |
+| C-x o         | Other window                          |
+| C-x 0 / C-x 1 | Close this window / close all others  |
+
+* ZTD: processing captures (top to bottom, to empty; C-c o c)
+ZTD's choices, in this order (Zen To Done, Habit 2: Process).
+| Decision                          | Do                                                    |
+|-----------------------------------+-------------------------------------------------------|
+| 1. Don't need it                  | C-c C-x C-w (cut the heading)                         |
+| 2. Someone else should do it      | Send it to them, then cut it                          |
+| 3. Takes 2 minutes or less        | Do it now, then cut it                                |
+| 4. Do it later                    | w -> Tasks/ (becomes TODO by itself)                  |
+|    ...needs more than one sitting | w -> Projects/ RET = new project (asks folder name)   |
+|    ...a step of a project         | t t (or t q) first, then w -> Projects/ TAB -> <name> |
+|    ...a note for a project        | w -> Projects/ TAB -> <name> (no state = Notes)       |
+|    ...tied to a day/time          | Add the date (below) first                            |
+| 5. Idea or quote to keep          | w -> Idea bank/ (TAB -> a group, e.g. Quotes)         |
+Refile list: one level at a time. Type to narrow, TAB (or /) opens Idea bank/ or Projects/,
+RET picks. w = C-c C-w at the start of a heading.
+
+* Projects (a task that needs more than one sitting)
+| Key / step         | Does                                                                   |
+|--------------------+------------------------------------------------------------------------|
+| Refile to Projects/| (RET on it) The item becomes a project in ~/Projects/<name>/: notes.org |
+|                    | (Goal:, * Tasks, * Notes), listed in projects.org, item removed,       |
+|                    | notes open at Goal:. Works from captures, tasks.org or a view.         |
+| Projects/<name>    | Item with TODO/QUEUED goes under * Tasks; without a state, * Notes     |
+| TODO / QUEUED      | TODO = doable now (shows in views); QUEUED = a later step (hidden)     |
+| Finish a step      | Mark it DONE (t d), then the next one TODO (t t)                       |
+| Finish the project | Delete its line in ~/org/projects.org (the folder stays)               |
+| Code project       | To make it active: C-c l on its notes.org, then C-c C-l in projects.org |
+
+* ZTD: organize (a place for everything)
+- Paper: one in-tray for everything incoming; reference papers in A-Z folders (no "Misc")
+- Put things away right away
+
+* Org views: in any view
+| Key        | Does                                                   |
+|------------+--------------------------------------------------------|
+| RET        | Jump to the item in its file                           |
+| t          | Change task state (same menu as C-c C-t)               |
+| :          | Set tags                                               |
+| , (comma)  | Set priority: a = today's MIT, b = this week's, SPC = clear |
+| C-c C-w    | Refile the item (Tasks/, Idea bank/, Projects/...)     |
+| / then tag | Show only that tag; / again to clear                   |
+| g / q      | Refresh / close the view                               |
+| f / b      | (calendar views) next / previous day or week           |
+
+* ZTD: MITs (picked at the end of the work day)
+| C-c , a   | Today's MIT (priority A), 1-3 a day                  |
+| C-c , b   | This week's MIT (priority B), last work day of week |
+| C-c , SPC | Clear the mark                                       |
+
+* Dates (calendar = only what MUST happen then)
+| Key     | Date type  | Use for                                              |
+|---------+------------+------------------------------------------------------|
+| C-c .   | Plain date | Appointments ("12-5 14:00"). On a heading: the date goes |
+|         |            | on its own line under it (again = change it); in text: |
+|         |            | typed at the cursor                                    |
+| C-c C-d | DEADLINE   | Real deadlines only; agenda warns ahead              |
+| C-c C-s | SCHEDULED  | Can only be done on/after that day; stays until done |
+
+* Org speed keys (cursor at the very start of a heading, on its first *)
+| Key   | Does                                                |
+|-------+-----------------------------------------------------|
+| t     | Task state (then t TODO, q QUEUED, d DONE)          |
+| w     | Refile (move it to Tasks, a project or idea bank)   |
+| k     | Cut the heading (trash)                             |
+| :     | Tags                                                |
+| e     | Effort (how long it takes)                          |
+| n / p | Next / previous heading                             |
+| ?     | List all speed keys                                 |
+Elsewhere in the line, keys type normally. C-a = back to the start of the heading.
+On a heading, C-e = end of its text (before tags); C-e again = true end of the line.
+
+* Search and links
+| Key     | Does                                                          |
+|---------+---------------------------------------------------------------|
+| C-c o s | Search all my Org files (incl. idea bank, archives) for words |
+| C-c l   | Remember a link to where I am (file in Dired, page, heading)  |
+| C-c C-l | Insert that link (e.g. in a project's text)                   |
+| RET     | (on a link) Open it, same as C-c C-o or a click               |
+
+* PDFs (pdf-tools; one page at a time)
+| Key          | Does                                           |
+|--------------+------------------------------------------------|
+| C-v / M-v    | Down / up a screenful, onto the next page      |
+| C-n / C-p    | Scroll down / up a line, onto the next page    |
+| n / p        | Next / previous page                           |
+| M-g M-g      | Go to page number                              |
+| C-s          | Search the PDF                                 |
+| o            | Table of contents (RET jumps there)            |
+| W / + / -    | Fit to window width / zoom in / zoom out       |
+| C-c C-a h    | Highlight the selected text (saved in the PDF) |
+| C-x 3        | Split side by side; C-x C-f the notes file     |
+
+* Org
+| Key         | Does                                                              |
+|-------------+-------------------------------------------------------------------|
+| C-c C-c     | (capture window) save it                                          |
+| C-c C-k     | (capture window) cancel                                           |
+| C-c .       | Give an item a date/time                                          |
+| C-c C-d     | Give an item a deadline                                           |
+| C-c C-w     | Move (refile) an item to a project/list/topic                     |
+| C-c C-x C-a | Archive a finished item (kept in <file>.org_archive)              |
+| C-c C-t     | Set task state: t TODO, q QUEUED, d DONE                          |
+| TAB         | Open/close a heading                                              |
+| S-TAB       | Open/close all headings                                           |
+| M-↑ / M-↓   | Move a heading up / down                                          |
+| C-c C-l     | Insert a link                                                     |
+| C-c C-o     | Open the link at point                                            |
+
+* Finding things
+| Key     | Does                                                    |
+|---------+---------------------------------------------------------|
+| C-x C-f | Open file                                               |
+| C-x b   | Switch buffer (+ recent files, bookmarks), with preview |
+| C-x p b | Switch buffer in this project                           |
+| C-x p f | Open file in this project                               |
+| M-s l   | Search lines in this buffer                             |
+| M-s r   | Search text across the project (ripgrep)                |
+| M-s f   | Find files across the project (fd)                      |
+| M-g i   | Jump to a function / heading in this file               |
+| M-g g   | Go to line                                              |
+| M-y     | Pick from everything you've copied                      |
+| Ctrl+c  | (Embark) Actions on the thing at point / candidate      |
+| TAB     | (while typing code) accept the gray ghost-text guess    |
+
+* Code (Eglot: ty, clangd, Julia)
+| Key                                 | Does                                       |
+|-------------------------------------+--------------------------------------------|
+| M-.                                 | Go to definition                           |
+| M-,                                 | Go back                                    |
+| M-?                                 | Find references                            |
+| M-x eldoc-doc-buffer                | Show docs for the thing at point           |
+| M-x eglot-rename                    | Rename symbol everywhere                   |
+| M-x eglot-code-actions              | Quick fixes                                |
+| M-x flymake-show-buffer-diagnostics | List errors                                |
+| TAB / C-TAB                         | (Python) indent / dedent line or selection |
+| M-x eglot-format-buffer             | Format the whole file (C/C++: ~/.clang-format: 4 spaces, braces same line) |
+| M-x eglot-format                    | Format just the selection                  |
+| { ( [ "  (C/C++)                    | Closer is typed for you; typing it steps over; RET inside {} = block on 3 lines |
+
+* Running, building, REPLs
+| Key                         | Does                                              |
+|-----------------------------+---------------------------------------------------|
+| C-c r                       | Run (see top)                                     |
+| C-x p c                     | Run a command from the project root (e.g. builds) |
+| M-x compile                 | Run a command from this folder                    |
+| g                           | (output buffer) run it again                      |
+| M-g n / p                   | Next / previous error in the output               |
+| M-!                         | Quick one-off shell command                       |
+| M-x run-python              | Python REPL (from the project's .venv)            |
+| C-c C-c / C-c C-r / C-c C-e | (Python) send file / region / statement to REPL   |
+| C-c C-z                     | (Julia) start / jump to REPL                      |
+| C-c C-c / C-c C-r / C-c C-k | (Julia) send block / region / file                |
+
+* Activities (saved window layouts)
+| Key             | Does                                               |
+|-----------------+----------------------------------------------------|
+| C-x C-a C-d     | Name the current layout as an activity             |
+| C-x C-a C-a     | Resume an activity (C-u first: its default layout) |
+| C-x C-a C-s     | Suspend it: save and close its tab                 |
+| C-x C-a RET     | Jump to an activity that's already open            |
+| C-x C-a g       | Reset it to its default layout                     |
+| C-x C-a b       | Switch among this activity's buffers               |
+| C-x C-a l       | List all activities                                |
+| C-x C-a C-n     | New empty activity                                 |
+| C-x C-a C-k     | Forget its last state and close it                 |
+| C-u C-x C-a C-d | Make the current layout the new default            |
+
+* Ghostel terminal
+| Key     | Does                                     |
+|---------+------------------------------------------|
+| C-c C-t | Copy mode (freeze output to select/copy) |
+| C-c C-l | Line mode (edit the command like text)   |
+| C-c C-j | Back to normal                           |
+
+* Claude (agent-shell)
+| Key         | Does                     |
+|-------------+--------------------------|
+| RET         | Send                     |
+| S-RET       | New line in your message |
+| C-c C-c     | Stop Claude              |
+| C-c C-v     | Pick model               |
+| C-c C-m     | Pick mode (permissions)  |
+| C-c C-t     | Thinking level           |
+| TAB / S-TAB | Jump between items       |
+
+* Magit (C-x g)
+| Key   | Does                            |
+|-------+---------------------------------|
+| s / u | Stage / unstage (file or hunk)  |
+| c c   | Commit (then C-c C-c to finish) |
+| P p   | Push                            |
+| F p   | Pull                            |
+| l l   | Log                             |
+| d d   | Diff                            |
+| TAB   | Expand / collapse               |
+| g     | Refresh                         |
+| ?     | All commands                    |
+
+* Dired (C-x d)
+| Key       | Does                                             |
+|-----------+--------------------------------------------------|
+| RET / ^   | Open / go up a folder                            |
+| C R D     | Copy / rename-or-move / delete                   |
+| +         | New folder                                       |
+| m / u / U | Mark / unmark / unmark all                       |
+| C-x C-q   | Edit the listing to bulk-rename; C-c C-c applies |
+| g         | Refresh                                          |
+
+* Help
+| Key   | Does                     |
+|-------+--------------------------|
+| C-h k | What does this key do?   |
+| C-h f | Describe a function      |
+| C-h v | Describe a variable      |
+| C-h m | Keys of the current mode |
+| C-g   | Cancel anything          |
+|       |                          |
